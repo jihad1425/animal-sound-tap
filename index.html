@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Animal Sound Tap</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #fff8e7; text-align: center; padding: 16px; }
+    h1 { margin: 8px 0 16px; font-size: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 520px; margin: 0 auto; }
+    .card { background: #fff; border: 3px solid #ffd166; border-radius: 18px; padding: 22px 10px; font-size: 22px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    .card:active { transform: scale(0.96); }
+    .emoji { display: block; font-size: 52px; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Animal Sound Tap</h1>
+  <div class="grid" id="grid"></div>
+  <script>
+    const animals = [
+      { id: "cow", label: "Cow / গরু", emoji: "🐄", speak: "Cow" },
+      { id: "cat", label: "Cat / বিড়াল", emoji: "🐱", speak: "Cat" },
+      { id: "dog", label: "Dog / কুকুর", emoji: "🐶", speak: "Dog" },
+      { id: "duck", label: "Duck / হাঁস", emoji: "🦆", speak: "Duck" },
+      { id: "lion", label: "Lion / সিংহ", emoji: "🦁", speak: "Lion" },
+      { id: "elephant", label: "Elephant / হাতি", emoji: "🐘", speak: "Elephant" }
+    ];
+    const grid = document.getElementById("grid");
+    animals.forEach(a => {
+      const btn = document.createElement("button");
+      btn.className = "card";
+      btn.innerHTML = `<span class="emoji">${a.emoji}</span>${a.label}`;
+      btn.onclick = () => {
+        const audio = new Audio(`assets/audio/${a.id}.mp3`);
+        audio.play().catch(() => {
+          if ("speechSynthesis" in window) {
+            speechSynthesis.cancel();
+            speechSynthesis.speak(new SpeechSynthesisUtterance(a.speak));
+          }
+        });
+      };
+      grid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
